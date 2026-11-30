@@ -2,6 +2,8 @@
 
 Build a dataset of mountain peaks across the Alps from OpenStreetMap, enrich it with mountain group (Wikidata), region and province (OSM administrative boundaries), and merge several datasets into one deduplicated file. Everything is configured with [Hydra](https://hydra.cc).
 
+![example](assets/example.png)
+
 ## Requirements
 
 - Python 3.9+
