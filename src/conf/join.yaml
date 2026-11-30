@@ -1,0 +1,27 @@
+hydra:
+  job:
+    chdir: false
+  output_subdir: null
+  run:
+    dir: .
+
+inputs: [alps_peaks.csv, alps_peaks1.csv]     # .csv or .geojson, in priority order (first wins on conflicts)
+id_fields: [osm_id, wikidata]  # same non-empty value => duplicate
+
+spatial:
+  enabled: true
+  radius_m: 75
+  lon_scale: auto            # "auto" = cos(lat); or a number, e.g. 0.7
+  name_match: true           # require same normalized name to merge by proximity
+  allow_missing_name: true   # a missing name on either side still matches
+  height_tol_m: null         # e.g. 30: also require |height diff| <= tol (when both known)
+
+fields: [name, height_m, lat, lon, mountain_group, region, province, osm_id, wikidata, source]
+
+output:
+  basename: alps_peaks_merged
+  formats: [parquet]
+  gzip: false
+  parquet_compression: zstd
+  license: ODbL (OpenStreetMap contributors)
+  crs: "EPSG:4326"

@@ -1,0 +1,52 @@
+hydra:
+  job:
+    chdir: false          # outputs land in the current dir, like before
+  output_subdir: null
+  run:
+    dir: .
+
+checkpoint:
+  enabled: true      # write each tile's raw result to disk
+  resume: true       # reuse saved tiles on rerun (false = refetch everything)
+  dir: cache
+  skip_failed: false # true = log failed tiles, continue, fill them in on next run
+  compress: true
+  
+bbox: {lat_min: 36.466847, lon_min: 6.833496, lat_max: 44.728764, lon_max: 18.808594}
+tiles: {rows: 3, cols: 4}
+
+overpass:
+  endpoint: https://overpass-api.de/api/interpreter
+  user_agent: alps-peaks/1.0
+  tries: 4
+  timeout: 240
+  query_timeout: 180
+  backoff: 5
+  tile_sleep: 2
+  peak_filter: '"natural"="peak"'
+
+wikidata:
+  enabled: true
+  endpoint: https://query.wikidata.org/sparql
+  timeout: 180
+  languages: "en,it,de,fr"
+  match_radius_m: 75
+  search_buffer_deg: 0.001
+  lon_scale: 0.7
+
+admin:                     # region/province via OSM admin boundaries
+  enabled: true
+  region_level: 4
+  province_level: 6
+  name_tag: name
+  query_timeout: 300
+
+output:
+  basename: alps_peaks
+  formats: [geojson, csv]   # any of: geojson, csv, parquet
+  gzip: false               # gzip geojson/csv -> .gz
+  parquet_compression: zstd # zstd | snappy | gzip | brotli
+  columns: [name, height_m, lat, lon, mountain_group, region, province, osm_id, wikidata, source]
+  license: ODbL (OpenStreetMap contributors)
+  description: Mountain peaks across the Alps (all natural=peak nodes)
+  crs: "EPSG:4326"
