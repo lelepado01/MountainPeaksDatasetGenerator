@@ -4,6 +4,8 @@ Build a dataset of mountain peaks across the Alps from OpenStreetMap, enrich it 
 
 ![example](assets/example.png)
 
+The `peaks.parquet` file currently contains a subset of Europe, including France, Spain and Italy. 
+
 ## Requirements
 
 - Python 3.9+
